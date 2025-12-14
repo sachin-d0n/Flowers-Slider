@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Slider</title>
+    <link rel="stylesheet" href="image.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    <h1>Flowers Slider</h1>
+    <div class="container">
+   <a class="btn btnleft"><i class="fa-solid fa-angle-left"></i></a>
+   <a class="btn btnright"><i class="fa-solid fa-angle-right"></i></a>
+    </div>
+    <script>
+        let cont=document.querySelector(".container");
+        let imagearr=["1","2","3","4","5","6"]
+        index=0;
+    let btn=document.querySelectorAll(".btn")
+    btn.forEach(button=>{
+        button.addEventListener('click',()=>{
+            if(button.classList.contains('btnleft')){
+                index--;
+                if(index<0){
+                    index=imagearr.length-1
+                }
+                cont.style.background=`url(${imagearr[index]}.jpeg) center/cover  no-repeat`
+            }
+            else{
+                index++
+                if(index==imagearr.length){
+                    index=0
+                }
+            }cont.style.background=`url(${imagearr[index]}.jpeg) center/cover  no-repeat`
+        })
+    })
+    
+    </script>
+
+</body>
+</html>
